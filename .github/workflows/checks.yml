@@ -1,37 +1,39 @@
 name: Main workflow
 
-on: [push, pull_request]
+on:
+  push:
+  pull_request:
 
 jobs:
   build:
     name: Build on erlang OTP ${{ matrix.otp }}
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-26.04
     strategy:
       matrix:
-        otp: ["21.3", "22.3", "23.1"]
-    container:
-      image: erlang:${{ matrix.otp }}
+        otp: ["27.3", "26.2"]
+    container: erlang:${{ matrix.otp }}
     steps:
-    - uses: actions/checkout@master
-    - name: compile
-      run: make testgen
+      - name: Checkout code
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+      - name: Compile
+        run: make testgen
 
   typecheck:
     name: Typecheck
-    runs-on: ubuntu-latest
-    container:
-      image: erlang:22.0
+    runs-on: ubuntu-26.04
+    container: erlang:27.3
     steps:
-    - uses: actions/checkout@master
-    - name: Typecheck with dialyzer
-      run: make typecheck
+      - name: Checkout code
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+      - name: Typecheck with dialyzer
+        run: make typecheck
 
   format:
     name: Check formatting of files
-    runs-on: ubuntu-latest
-    container:
-      image: erlang:22.0
+    runs-on: ubuntu-26.04
+    container: erlang:27.3
     steps:
-    - uses: actions/checkout@master
-    - name: Check format
-      run: rebar3 fmt -c
+      - name: Checkout code
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+      - name: Check format
+        run: rebar3 fmt -c
