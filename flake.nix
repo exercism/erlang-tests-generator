@@ -1,5 +1,5 @@
 {
-  inputs.nixpkgs.url = "github:nixos/nixpkgs/nixos-20.03";
+  inputs.nixpkgs.url = "github:nixos/nixpkgs/nixos-25.11";
   inputs.flake-utils.url = "github:numtide/flake-utils";
 
   outputs = { self, nixpkgs, flake-utils }:
@@ -13,7 +13,7 @@
         selfpkgs = self.outputs.packages.${system};
 
         pkgs = nixpkgs.legacyPackages.${system};
-        erlang = pkgs.beam.interpreters.erlangR22;
+        erlang = pkgs.beam.interpreters.erlang_27;
         beampkgs = pkgs.beam.packagesWith erlang;
       in
       rec {
@@ -31,7 +31,7 @@
           checkouts = beampkgs.fetchRebar3Deps {
             name = "${name}-deps";
             inherit version;
-            src = "${self}/rebar.lock";
+            src = self;
             sha256 = "1xvg2xyiyiwqn1ylbhvd528jyvvsv0m51p7wgs9zfx7k4r6pxa7h";
           };
 
