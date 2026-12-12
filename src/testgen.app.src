@@ -4,7 +4,10 @@
     {registered, []},
     {applications, [
         kernel,
-        stdlib
+        stdlib,
+        jsx,
+        tomerl,
+        syntax_tools
     ]},
     {env, []},
     {modules, []},
