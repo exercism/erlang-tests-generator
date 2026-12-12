@@ -10,7 +10,7 @@ jobs:
     runs-on: ubuntu-26.04
     strategy:
       matrix:
-        otp: ["27.3", "26.2"]
+        otp: ["28.5", "29.2"]
     container: erlang:${{ matrix.otp }}
     steps:
       - name: Checkout code
@@ -21,7 +21,7 @@ jobs:
   typecheck:
     name: Typecheck
     runs-on: ubuntu-26.04
-    container: erlang:27.3
+    container: erlang:29.2
     steps:
       - name: Checkout code
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
@@ -31,7 +31,7 @@ jobs:
   format:
     name: Check formatting of files
     runs-on: ubuntu-26.04
-    container: erlang:27.3
+    container: erlang:29.2
     steps:
       - name: Checkout code
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1

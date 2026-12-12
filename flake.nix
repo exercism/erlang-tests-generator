@@ -1,5 +1,5 @@
 {
-  inputs.nixpkgs.url = "github:nixos/nixpkgs/nixos-25.11";
+  inputs.nixpkgs.url = "github:nixos/nixpkgs/nixos-26.11";
   inputs.flake-utils.url = "github:numtide/flake-utils";
 
   outputs = { self, nixpkgs, flake-utils }:
@@ -13,8 +13,17 @@
         selfpkgs = self.outputs.packages.${system};
 
         pkgs = nixpkgs.legacyPackages.${system};
-        erlang = pkgs.beam.interpreters.erlang_27;
-        beampkgs = pkgs.beam.packagesWith erlang;
+        erlang = pkgs.beam.interpreters.erlang_29.overrideAttrs (old: rec {
+          version = "29.2";
+          src = pkgs.fetchurl {
+            url = "https://github.com/erlang/otp/releases/download/OTP-${version}/otp_src_${version}.tar.gz";
+            hash = "sha256-tdKkDDUDwPLpMOaes0m1DN9qUtvLxWx+/IwJQt0n0LE=";
+          };
+          meta = old.meta // {
+            changelog = "https://github.com/erlang/otp/releases/tag/OTP-${version}";
+          };
+        });
+        beampkgs = pkgs.beam.packages.erlang_29.overrideScope (_: _: { inherit erlang; });
       in
       rec {
         defaultApp = {
