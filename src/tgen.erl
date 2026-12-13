@@ -34,13 +34,13 @@
 -type arg_name() :: string() | binary().
 -type args() :: [arg_name()].
 
--callback prepare_test_module() -> {ok, [erl_syntax:syntax_tree()]}.
+-callback prepare_test_module() -> {ok, [erl_syntax:syntaxTree()]}.
 -callback prepare_tests([exercise_json()]) -> [exercise_json()].
 -callback generate_test(non_neg_integer(), exercise_json()) ->
-    {ok, erl_syntax:syntax_tree() | [erl_syntax:syntax_tree()], [{fun_name(), args()}]}
+    {ok, erl_syntax:syntaxTree() | [erl_syntax:syntaxTree()], [{fun_name(), args()}]}
     | ignore.
 -callback revision() -> pos_integer().
--callback fun_body(binary(), non_neg_integer()) -> erl_syntax:syntax_tree().
+-callback fun_body(binary(), non_neg_integer()) -> erl_syntax:syntaxTree().
 
 -optional_callbacks([prepare_test_module/0]).
 -optional_callbacks([prepare_tests/1]).
